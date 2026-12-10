@@ -35,9 +35,11 @@ npx supabase link --project-ref YOUR_PROJECT_REF
 npx supabase functions deploy guestbook
 ```
 
-5. `.env`에 프로젝트 URL, anon key, 배포된 Function URL을 입력합니다.
+5. `.env`에 프로젝트 URL, Publishable key, 배포된 Function URL을 입력합니다.
 
-비밀번호는 원문 대신 무작위 salt와 PBKDF2-SHA256 해시로 DB에 저장됩니다. 서비스 역할 키는 Edge Function 서버 환경에서만 사용하며 브라우저에 노출하지 않습니다.
+처음 설정한다면 [SUPABASE_SETUP.md](./SUPABASE_SETUP.md)의 화면별 안내를 그대로 따라가면 됩니다.
+
+비밀번호는 원문 대신 무작위 salt와 PBKDF2-SHA256 해시로 DB에 저장됩니다. Secret key는 Supabase의 Edge Function 환경에서만 사용하며 브라우저에 노출하지 않습니다.
 
 ## Cloudflare Pages 배포
 

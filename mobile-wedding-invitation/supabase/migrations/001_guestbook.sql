@@ -12,5 +12,13 @@ create table if not exists public.guestbook_entries (
 );
 
 alter table public.guestbook_entries enable row level security;
-revoke all on public.guestbook_entries from anon, authenticated;
+revoke all on public.guestbook_entries from public, anon, authenticated;
+
+-- The browser cannot access the table directly. Only the guestbook Edge
+-- Function, which uses a server-side secret key, receives table privileges.
+grant usage on schema public to service_role;
+grant select, insert, update, delete
+on public.guestbook_entries
+to service_role;
+
 create index if not exists guestbook_created_at_idx on public.guestbook_entries(created_at desc);

@@ -16,7 +16,12 @@ function publicEntry(row: Record<string, unknown>) { const { password_hash: _, p
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const secretKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
+  const secretKey = secretKeys.default ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!secretKey) return json({ error: "서버 설정을 확인해 주세요." }, 500);
+  const supabase = createClient(Deno.env.get("SUPABASE_URL")!, secretKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
   const id = new URL(req.url).pathname.split("/").filter(Boolean).at(-1);
   const hasId = id && id !== "guestbook";
 

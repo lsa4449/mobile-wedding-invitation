@@ -15,7 +15,9 @@ export const wedding = {
   ],
 };
 
-export const gallery = Array.from({ length: 8 }, (_, index) => ({
-  src: `/images/gallery-${index + 1}.webp`,
-  alt: `신랑 신부 웨딩 사진 ${index + 1}`,
-}));
+export const gallery = [
+  ...Array.from({ length: 12 }, (_, index) => ({
+    src: `/images/gallery-${index + 1}.webp`,
+    alt: `신랑 신부 웨딩 사진 ${index + 1}`,
+  })),
+];

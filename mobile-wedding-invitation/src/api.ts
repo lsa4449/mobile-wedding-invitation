@@ -7,16 +7,17 @@ export type GuestbookEntry = {
 };
 
 const endpoint = import.meta.env.VITE_GUESTBOOK_FUNCTION_URL as string | undefined;
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+const publishableKey = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? import.meta.env.VITE_SUPABASE_ANON_KEY) as string | undefined;
+
+export const isGuestbookConfigured = Boolean(endpoint && publishableKey);
 
 async function request<T>(path = "", init: RequestInit = {}): Promise<T> {
-  if (!endpoint || !anonKey) throw new Error("방명록 환경변수가 설정되지 않았어요.");
+  if (!endpoint || !publishableKey) throw new Error("방명록 환경변수가 설정되지 않았어요.");
   const response = await fetch(`${endpoint}${path}`, {
     ...init,
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${anonKey}`,
-      apikey: anonKey,
+      apikey: publishableKey,
       ...init.headers,
     },
   });
