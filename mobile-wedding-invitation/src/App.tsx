@@ -5,10 +5,6 @@ import { gallery, wedding } from "./config";
 type Screen = "cover" | "menu" | "gallery" | "guestbook" | "information";
 type MenuScreen = Exclude<Screen, "cover" | "menu">;
 
-function copy(value: string, label: string) {
-  void navigator.clipboard.writeText(value).then(() => alert(`${label}을 복사했어요.`));
-}
-
 function PageHeader({ title, onBack }: { title: string; onBack: () => void }) {
   return <header className="page-header">
     <button className="back-button" onClick={onBack} aria-label="뒤로 가기">◀</button>
@@ -22,7 +18,9 @@ export default function App() {
   const [photoIndex, setPhotoIndex] = useState<number | null>(null);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [musicEnabled, setMusicEnabled] = useState(true);
+  const [notice, setNotice] = useState("");
   const menuTimer = useRef<number | undefined>(undefined);
+  const noticeTimer = useRef<number | undefined>(undefined);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
@@ -62,6 +60,7 @@ export default function App() {
   function withMusic(page: ReactNode) {
     return <>
       {page}
+      {notice && <div className="global-toast" role="status">{notice}</div>}
       <audio
         ref={audioRef}
         src="/audio/wedding-bgm.mp3"
@@ -79,6 +78,17 @@ export default function App() {
         title={isMusicPlaying ? "배경음악 끄기" : "배경음악 재생하기"}
       >{isMusicPlaying ? "♫" : "♪"}</button>
     </>;
+  }
+
+  async function copy(value: string, label: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setNotice(`${label}을 복사했어요 🌿`);
+    } catch {
+      setNotice("복사하지 못했어요. 다시 시도해 주세요.");
+    }
+    window.clearTimeout(noticeTimer.current);
+    noticeTimer.current = window.setTimeout(() => setNotice(""), 2200);
   }
 
   function openMenu(target: MenuScreen) {

@@ -47,8 +47,10 @@ Deno.serve(async (req) => {
   if (!safeEqual(candidate, existing.password_hash)) return json({ error: "비밀번호가 일치하지 않아요." }, 403);
 
   if (req.method === "PATCH") {
-    const message = String(body.message ?? "").trim(); if (!message || message.length > 300) return json({ error: "메시지는 1~300자로 입력해 주세요." }, 400);
-    const { data, error } = await supabase.from("guestbook_entries").update({ message, updated_at: new Date().toISOString() }).eq("id", id).select().single();
+    const name = String(body.name ?? existing.name).trim();
+    const message = String(body.message ?? "").trim();
+    if (!name || name.length > 20 || !message || message.length > 300) return json({ error: "이름과 메시지 길이를 확인해 주세요." }, 400);
+    const { data, error } = await supabase.from("guestbook_entries").update({ name, message, updated_at: new Date().toISOString() }).eq("id", id).select().single();
     return error ? json({ error: "수정하지 못했어요." }, 500) : json({ entry: publicEntry(data) });
   }
   if (req.method === "DELETE") {

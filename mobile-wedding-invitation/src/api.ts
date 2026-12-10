@@ -30,7 +30,7 @@ export const guestbookApi = {
   list: () => request<{ entries: GuestbookEntry[] }>(),
   create: (data: { name: string; message: string; password: string }) =>
     request<{ entry: GuestbookEntry }>("", { method: "POST", body: JSON.stringify(data) }),
-  update: (id: string, data: { message: string; password: string }) =>
+  update: (id: string, data: { name: string; message: string; password: string }) =>
     request<{ entry: GuestbookEntry }>(`/${id}`, { method: "PATCH", body: JSON.stringify(data) }),
   remove: (id: string, password: string) =>
     request<{ ok: true }>(`/${id}`, { method: "DELETE", body: JSON.stringify({ password }) }),
